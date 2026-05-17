@@ -1,0 +1,450 @@
+================================================================================
+                        STATISTICS AND ANALYSIS - THEORY GUIDE
+================================================================================
+
+================================================================================
+1. DESCRIPTIVE STATISTICS
+================================================================================
+
+Descriptive statistics summarize and describe the main features of a dataset.
+They provide simple summaries about the sample and the measures.
+
+1.1 MEAN (ARITHMETIC AVERAGE)
+-----------------------------
+Concept: The sum of all values divided by the number of values. It represents
+the central tendency of the data.
+
+Formula:
+           n
+        1  ---
+x̄ =     -  >  xi
+        n  ---
+          i=1
+
+Where: x̄ = sample mean, xi = each observation, n = number of observations
+
+Example: Data: 10, 20, 30, 40, 50
+         Mean = (10+20+30+40+50)/5 = 150/5 = 30
+
+
+1.2 MEDIAN
+----------
+Concept: The middle value when data is arranged in ascending or descending order.
+It divides the data into two equal halves. Less affected by outliers than mean.
+
+Formula:
+- For odd n: Median = middle value
+- For even n: Median = average of two middle values
+
+Example: Data: 12, 5, 22, 30, 7 (sorted: 5, 7, 12, 22, 30)
+         Median = 12
+
+
+1.3 MODE
+--------
+Concept: The value that occurs most frequently in a dataset. A dataset may
+have one mode (unimodal), two modes (bimodal), or no mode.
+
+Example: Data: 5, 8, 5, 3, 5, 7
+         Mode = 5 (occurs 3 times)
+
+
+1.4 STANDARD DEVIATION
+----------------------
+Concept: Measures the spread of data around the mean. It tells us how much
+the values deviate from the average. Low SD means data is close to mean.
+
+Formula (Sample):
+              n
+        1    ---
+s =     -   >  (xi - x̄)²
+        n-1  ---
+              i=1
+
+Where: s = standard deviation, x̄ = mean, n = sample size
+
+Square root of variance. The denominator is (n-1) for sample, n for population.
+
+
+1.5 VARIANCE
+------------
+Concept: The square of standard deviation. It measures the average squared
+deviation from the mean.
+
+Formula:
+              n
+        1    ---
+s² =    -   >  (xi - x̄)²
+        n-1  ---
+              i=1
+
+Higher variance indicates more spread in data.
+
+
+1.6 COEFFICIENT OF VARIATION (CV)
+---------------------------------
+Concept: A standardized measure of dispersion. It expresses standard deviation
+as a percentage of the mean, allowing comparison between datasets with
+different units or scales.
+
+Formula:
+                s
+CV =        --------   ×  100
+           x̄
+
+Where: s = standard deviation, x̄ = mean
+
+Example: Mean = 50, SD = 10
+         CV = (10/50) × 100 = 20%
+Interpretation: 20% variation relative to mean
+
+
+================================================================================
+2. PROBABILITY DISTRIBUTIONS
+================================================================================
+
+A probability distribution describes how the probabilities are distributed
+over all possible values of a random variable.
+
+2.1 POISSON DISTRIBUTION
+------------------------
+Concept: Discrete probability distribution that expresses the probability of
+a given number of events occurring in a fixed interval of time or space.
+Assumes events occur independently with a known constant mean rate.
+
+Formula:
+                    λ^k × e^(-λ)
+P(X = k) =      -----------------
+                      k!
+
+Where: k = number of occurrences (0,1,2...), λ = mean rate of occurrences,
+       e = Euler's number (≈ 2.71828)
+
+Parameters:
+- Mean = λ
+- Variance = λ
+- Standard Deviation = √λ
+
+Used for: Number of defects per batch, customers arriving per hour,
+          calls received per minute
+
+
+2.2 CHI-SQUARE DISTRIBUTION
+---------------------------
+Concept: A family of distributions with a single parameter (degrees of freedom).
+Used in hypothesis testing, especially for categorical data.
+
+Formula (Test Statistic):
+                           (Oi - Ei)²
+χ² =        >   -----------------
+                         Ei
+
+Where: Oi = observed frequency, Ei = expected frequency
+
+Parameters:
+- Mean = df (degrees of freedom)
+- Variance = 2df
+
+As df increases, the distribution approaches normal distribution.
+
+
+2.3 F-DISTRIBUTION
+------------------
+Concept: A ratio of two chi-square distributions. Used to compare two
+populations' variances.
+
+Formula:
+              s1²
+F =       -----------
+              s2²
+
+Where: s1² = variance of sample 1, s2² = variance of sample 2
+
+Parameters:
+- Numerator df = n1 - 1
+- Denominator df = n2 - 1
+
+Always positive. Used for ANOVA and variance comparison.
+
+
+2.4 NORMAL DISTRIBUTION
+-----------------------
+Concept: The most important continuous probability distribution. Bell-shaped,
+symmetric about the mean. Many statistical tests assume normality.
+
+Formula:
+                1              -(x - μ)²
+f(x) =    -----------------  ×  e  ------------
+          σ × √(2π)               2σ²
+
+Where: μ = mean, σ = standard deviation, π = 3.14159, e = 2.71828
+
+Properties:
+- Mean = Median = Mode = μ
+- 68% data within 1σ, 95% within 2σ, 99.7% within 3σ
+- Z-score: z = (x - μ) / σ
+
+
+================================================================================
+3. HYPOTHESIS TESTING
+================================================================================
+
+Hypothesis testing is a method to make statistical decisions using experimental
+data. It tests whether there is sufficient evidence to reject a null hypothesis.
+
+Key Terms:
+- Null Hypothesis (H0): The default assumption (no effect/difference)
+- Alternative Hypothesis (H1): What we want to prove
+- Level of Significance (α): Usually 0.05 (5%)
+- p-value: Probability of observing results if H0 is true
+
+Decision: If p-value < α, reject H0
+
+
+3.1 ONE-SAMPLE T-TEST
+---------------------
+Concept: Tests whether the sample mean is significantly different from a
+known or hypothesized population mean.
+
+Formula:
+               x̄ - μ
+t =       ----------------
+           s / √n
+
+Where: x̄ = sample mean, μ = population mean, s = sample SD, n = sample size
+
+Degrees of Freedom: df = n - 1
+
+Assumptions:
+- Data is normally distributed
+- Sample is randomly selected
+- Population standard deviation is unknown
+
+
+3.2 ONE-WAY ANOVA
+-----------------
+Concept: Tests whether there is a significant difference between means of
+three or more groups.
+
+Formula:
+              MS_between
+F =       -----------------
+              MS_within
+
+Where:
+- SS_between = Σ ni(x̄i - x̄)² (variation between groups)
+- SS_within = Σ Σ (xij - x̄i)² (variation within groups)
+- MS = SS / df
+
+Degrees of Freedom:
+- df_between = k - 1 (k = number of groups)
+- df_within = N - k (N = total sample size)
+
+Assumptions:
+- Populations are normally distributed
+- Variances are equal (homogeneity)
+- Observations are independent
+
+
+3.3 CHI-SQUARE TEST FOR INDEPENDENCE
+-------------------------------------
+Concept: Tests whether two categorical variables are independent (no association)
+or dependent (related).
+
+Formula:
+                           (Oi - Ei)²
+χ² =        >   -------------------------
+                         Ei
+
+Where Expected Frequency (Ei) = (Row Total × Column Total) / Grand Total
+
+Degrees of Freedom: df = (r - 1)(c - 1)
+Where: r = number of rows, c = number of columns
+
+Assumptions:
+- Variables are categorical
+- Expected frequency in each cell ≥ 5
+- Observations are independent
+
+
+3.4 F-TEST FOR VARIANCE
+------------------------
+Concept: Tests whether two populations have equal variances.
+
+Formula:
+               s1²
+F =       -----------------
+               s2²
+
+Where: s1² > s2² (always put larger variance in numerator)
+
+Degrees of Freedom:
+- df1 = n1 - 1 (numerator)
+- df2 = n2 - 1 (denominator)
+
+Decision: If calculated F > critical F, reject H0 (variances are different)
+
+
+================================================================================
+4. DATA VISUALIZATION
+================================================================================
+
+4.1 HISTOGRAM
+-------------
+Concept: A graphical representation of numerical data distribution. Shows
+frequency of data in specified intervals (bins).
+
+Features:
+- X-axis: Variable values divided into bins
+- Y-axis: Frequency or relative frequency
+- Bars touch each other (continuous data)
+
+Interpretation:
+- Symmetric: Bell-shaped (normal), data evenly distributed
+- Skewed Right: Longer tail on right, mean > median
+- Skewed Left: Longer tail on left, mean < median
+
+
+4.2 BOX PLOT (BOX AND WHISKER)
+------------------------------
+Concept: Shows data distribution through quartiles. Displays 5-number summary:
+minimum, Q1 (25th percentile), median (50th), Q3 (75th), maximum.
+
+Components:
+- Box: From Q1 to Q3 (interquartile range - IQR)
+- Line inside box: Median
+- Whiskers: Extend to minimum and maximum (1.5 × IQR)
+- Outliers: Points beyond whiskers
+
+Uses: Compare distributions, identify outliers
+
+
+4.3 STEM-AND-LEAF DISPLAY
+-------------------------
+Concept: A way to display quantitative data while preserving the original
+values. Shows frequency distribution.
+
+Format:
+- Stem: First digit(s)
+- Leaf: Remaining digit(s)
+
+Example:
+Data: 12, 15, 21, 23, 25, 31, 32, 35
+
+Stem | Leaves
+  1  | 2 5
+  2  | 1 3 5
+  3  | 1 2 5
+
+
+4.4 SCATTER PLOT
+----------------
+Concept: Shows relationship between two continuous variables. Each point
+represents one observation.
+
+Uses:
+- Identify correlation (positive, negative, none)
+- Detect outliers
+- Observe patterns/trends
+
+Correlation Coefficient (r): Measures strength and direction of linear
+relationship between two variables.
+
+
+================================================================================
+5. STATISTICAL CONCEPTS
+================================================================================
+
+5.1 DEGREES OF FREEDOM (df)
+---------------------------
+Concept: The number of independent values that can vary in a calculation.
+
+- Sample variance: df = n - 1
+- Two-sample t-test: df = n1 + n2 - 2
+- Chi-square test: df = (r-1)(c-1)
+- ANOVA: df_between = k-1, df_within = N-k
+
+
+5.2 CONFIDENCE INTERVAL
+------------------------
+Concept: A range of values within which the true population parameter is
+likely to fall.
+
+Formula:
+                    s
+CI = x̄ ± tα/2 × -----
+                    √n
+
+Where: tα/2 = t-critical value for desired confidence level
+
+Common confidence levels: 90%, 95%, 99%
+
+
+5.3 P-VALUE
+-----------
+Concept: The probability of obtaining results at least as extreme as observed,
+assuming the null hypothesis is true.
+
+Interpretation:
+- p < 0.05: Significant (reject H0)
+- p > 0.05: Not significant (fail to reject H0)
+- Smaller p = stronger evidence against H0
+
+
+5.4 TYPE I AND TYPE II ERRORS
+-----------------------------
+- Type I Error (α): Rejecting H0 when it's true (False Positive)
+- Type II Error (β): Failing to reject H0 when it's false (False Negative)
+
+Power = 1 - β (probability of correctly rejecting false H0)
+
+
+================================================================================
+6. R PROGRAMMING CONCEPTS
+================================================================================
+
+6.1 DATA FRAME
+--------------
+A table-like structure with rows and columns. Each column can have different
+data types (numeric, character, factor).
+
+Creation:
+df <- data.frame(Name = c("A", "B"), Marks = c(80, 90))
+
+
+6.2 SUBSETTING
+--------------
+Filtering data based on conditions.
+
+Syntax: subset(dataframe, condition)
+
+Example: subset(student_data, Marks > 75)
+
+
+6.3 FUNCTIONS
+-------------
+User-defined functions for reusable code.
+
+Syntax:
+function_name <- function(parameter) {
+  # code
+  return(result)
+}
+
+
+6.4 CONTROL STRUCTURES
+-----------------------
+- If-Else:
+  if (condition) {
+    # code if true
+  } else {
+    # code if false
+  }
+
+- For Loop: Repeats code for each element in sequence
+- While Loop: Repeats while condition is true
+
+
+================================================================================
+                              END OF THEORY GUIDE
+================================================================================

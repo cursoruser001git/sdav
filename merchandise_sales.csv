@@ -1,0 +1,16 @@
+Month,Sales,Customers,Returns,Region
+Jan,12000,150,12,North
+Feb,15000,180,15,South
+Mar,11000,140,10,East
+Apr,18000,200,18,West
+May,14000,160,14,North
+Jun,16000,175,16,South
+Mar,13000,155,11,East
+Jul,19000,210,20,West
+Aug,17000,185,17,North
+Sep,14500,165,13,South
+Oct,15500,170,15,East
+Nov,20000,220,22,West
+Dec,22000,240,25,North
+Jan,13500,158,12,South
+Feb,16500,188,16,East

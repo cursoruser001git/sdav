@@ -1,0 +1,17 @@
+Flight,Delay_Minutes,Day,Status,Destination
+AA101,45,Monday,Delayed,LAX
+UA202,12,Monday,OnTime,NYC
+DL303,0,Tuesday,OnTime,Chicago
+SW404,67,Tuesday,Delayed,Denver
+AA105,23,Wednesday,OnTime,LAX
+UA206,55,Wednesday,Delayed,NYC
+DL307,8,Thursday,OnTime,Chicago
+SW408,90,Thursday,Delayed,Denver
+AA110,15,Friday,OnTime,LAX
+UA212,30,Friday,Delayed,NYC
+DL315,5,Saturday,OnTime,Chicago
+SW416,0,Saturday,OnTime,Denver
+AA120,42,Sunday,Delayed,LAX
+UA225,18,Sunday,OnTime,NYC
+DL320,25,Monday,Delayed,Chicago
+SW425,60,Tuesday,Delayed,Denver
